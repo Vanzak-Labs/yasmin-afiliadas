@@ -1,33 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 
+/* ============ fundo: fumaça de perfume ============ */
 .custom-hero-bg {
-  background: #14144B;
-  background: radial-gradient(circle, rgba(255, 247, 87, 1) 0%, rgba(69, 53, 140, 1) 1%,
-    rgba(69, 53, 140, 1) 4%, rgb(170, 127, 34) 5%, rgba(69, 53, 140, 1) 6%, 
-    rgba(34, 22, 88, 1) 19%, rgb(12, 94, 135) 20%, rgba(34, 22, 88, 1) 21%, 
-    rgba(24, 24, 131, 1) 22%, 
-    rgba(21, 21, 110, 1) 23%, 
-    rgba(21, 21, 84, 1) 38%, rgb(90, 31, 113) 44%, rgb(41, 98, 255) 45%, rgba(20, 20, 75, 1) 45%, 
-    rgb(17, 17, 65) 68%);
-    rgba(18, 18, 43, 1) 100%);
-    position: relative;
-    
+  position: relative;
+  /* contexto de empilhamento próprio: o z-index -1 do blob fica
+     acima do fundo da seção e abaixo do conteúdo */
+  isolation: isolate;
+  overflow: hidden;
+  background: #0B0A3A;
 
   & .background-blob {
-    z-index: -1;
     position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    right: 0;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
 
     & svg {
-      object-fit: cover;
-      width: 100%;
-      height: 100%;
+      display: block;
+      max-width: none; /* anula o max-width: 100% do reset global */
+    }
+
+    /* grão fino contra banding; camada separada para não repintar junto com a deriva */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='yb-hero-grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23yb-hero-grain)'/%3E%3C/svg%3E");
     }
   }
+
+  /* cena: base noturna, manchas das bordas e névoa; cobre a seção inteira */
+  & .yb-hero-scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* sol atrás do arco. Acompanha a coluna da foto, não o recorte do SVG.
+     Usa margin em %, que sempre se refere à LARGURA da seção.
+     --yb-w = largura da foto: (min(100%, 1300px) - 2*32 - 16) / 2 - 2*16 */
+  & .yb-hero-sun {
+    --yb-w: calc(min(100%, 1300px) / 2 - 72px);
+    position: absolute;
+    top: 0;
+    /* centro x do arco = .75 * largura do hero - 12px */
+    left: calc(min(100%, 1300px) * .75 - 12px - var(--yb-w) * .8);
+    width: calc(var(--yb-w) * 1.6);
+    aspect-ratio: 10 / 9;
+    /* centro y do sol = 48px + 33% da altura da foto (1.549 * --yb-w) */
+    margin-top: calc(48px + var(--yb-w) * .511 - var(--yb-w) * .72);
+    overflow: visible;
+
+    /* celular: a foto desce para baixo do texto; os brilhos descem junto.
+       foto em coluna: largura = 100% - 64px, centrada; ancorada no rodapé (32px) */
+    @media screen and (max-width: 559px) {
+      --yb-w: calc(100% - 64px);
+      top: auto;
+      bottom: 0;
+      left: calc(50% - var(--yb-w) * .8);
+      margin-top: 0;
+      /* centro y do sol a 32px + 67% da altura da foto acima do rodapé */
+      margin-bottom: calc(32px + var(--yb-w) * 1.038 - var(--yb-w) * .72);
+    }
+  }
+
+  & .yb-core {
+    mix-blend-mode: screen;
+  }
+
+  & .yb-blob,
+  & .yb-drift {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+
+  @media screen and (max-width: 559px) {
+    & .yb-edge-a  { transform: translate(410px, 40px); }
+    & .yb-edge-b  { transform: translate(-440px, 470px) scale(.8); }
+    & .yb-edge-c  { transform: translate(850px, 940px); }
+  }
+
+  /* deriva lenta (só transform; filtros não são animados) */
+  @media (prefers-reduced-motion: no-preference) {
+    & .yb-drift {
+      animation: yb-hero-drift 48s ease-in-out infinite alternate;
+    }
+    & .yb-d1 { --yb-x: -18px; --yb-y: 14px;  --yb-r: 3deg;  animation-duration: 52s; }
+    & .yb-d2 { --yb-x: 34px;  --yb-y: -16px; --yb-r: -4deg; animation-duration: 44s; animation-delay: -12s; }
+    & .yb-d3 { --yb-x: 30px;  --yb-y: -22px; --yb-r: 5deg;  animation-duration: 58s; animation-delay: -20s; }
+    & .yb-d4 { --yb-x: -28px; --yb-y: 24px;  --yb-r: -5deg; animation-duration: 50s; animation-delay: -8s; }
+    & .yb-d5 { --yb-x: 20px;  --yb-y: 18px;  --yb-r: 4deg;  animation-duration: 60s; animation-delay: -30s; }
+    & .yb-d6 { --yb-x: -16px; --yb-y: -26px; --yb-r: -3deg; animation-duration: 40s; animation-delay: -5s; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & .yb-drift { animation: none; }
+  }
 }
+
+@keyframes yb-hero-drift {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to   { transform: translate(var(--yb-x, 20px), var(--yb-y, 10px)) rotate(var(--yb-r, 3deg)); }
+}
+
+/* ============ conteúdo ============ */
 .custom-hero {
   display: flex;
   justify-content: center;
