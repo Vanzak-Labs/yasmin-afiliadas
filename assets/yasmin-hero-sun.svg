@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 900">
+    <style>
+      .yb-blob, .yb-drift { transform-box: fill-box; transform-origin: 50% 50%; }
+      .yb-core { mix-blend-mode: screen; }
+      /* deriva lenta (só transform; filtros não são animados) */
+      @media (prefers-reduced-motion: no-preference) {
+        .yb-drift { animation: yb-hero-drift 48s ease-in-out infinite alternate; }
+        .yb-d1 { --yb-x: -18px; --yb-y: 14px;  --yb-r: 3deg;  animation-duration: 52s; }
+        .yb-d2 { --yb-x: 34px;  --yb-y: -16px; --yb-r: -4deg; animation-duration: 44s; animation-delay: -12s; }
+        .yb-d6 { --yb-x: -16px; --yb-y: -26px; --yb-r: -3deg; animation-duration: 40s; animation-delay: -5s; }
+      }
+      @keyframes yb-hero-drift {
+        from { transform: translate(0, 0) rotate(0deg); }
+        to   { transform: translate(var(--yb-x, 20px), var(--yb-y, 10px)) rotate(var(--yb-r, 3deg)); }
+      }
+    </style>
+    <defs>
+        <radialGradient id="yb-hero-amber"><stop offset="0" stop-color="#F29A3E"/><stop offset=".5" stop-color="#F29A3E" stop-opacity=".8"/><stop offset=".8" stop-color="#EC4E6A" stop-opacity=".35"/><stop offset="1" stop-color="#EC4E6A" stop-opacity="0"/></radialGradient>
+        <radialGradient id="yb-hero-core"><stop offset="0" stop-color="#F29A3E"/><stop offset="1" stop-color="#F29A3E" stop-opacity="0"/></radialGradient>
+        <radialGradient id="yb-hero-coral"><stop offset="0" stop-color="#EC4E6A"/><stop offset="1" stop-color="#EC4E6A" stop-opacity="0"/></radialGradient>
+        <filter id="yb-hero-sunglow" x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".006 .009" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="150" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="44"/></filter>
+        <filter id="yb-hero-smoke" x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".011 .007" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="110" xChannelSelector="G" yChannelSelector="R"/><feGaussianBlur stdDeviation="28"/></filter>
+    </defs>
+    <g class="yb-blob yb-smoke-a"><g class="yb-drift yb-d2"><path d="M760 610C765 520 840 425 925 418C995 412 1015 480 995 550C975 625 935 705 870 722C808 738 756 690 760 610Z" fill="url(#yb-hero-coral)" filter="url(#yb-hero-smoke)" opacity=".85"/></g></g>
+    <g class="yb-blob yb-glow"><g class="yb-drift yb-d1"><path d="M140 470C120 260 310 95 520 100C730 105 885 260 875 450C865 640 710 775 500 780C290 785 158 680 140 470Z" fill="url(#yb-hero-amber)" filter="url(#yb-hero-sunglow)" opacity="1"/><path d="M300 380C300 250 410 190 520 195C640 200 720 290 705 400C690 510 600 560 500 555C390 550 300 490 300 380Z" fill="url(#yb-hero-core)" filter="url(#yb-hero-sunglow)" opacity=".9" class="yb-core"/></g></g>
+    <g class="yb-blob yb-smoke-b"><g class="yb-drift yb-d6"><path d="M420 250C380 180 470 140 500 100C535 55 480 20 545 -10M640 280C700 210 665 160 725 110C780 65 850 85 870 20" fill="none" filter="url(#yb-hero-smoke)" opacity=".45" stroke="#EC4E6A" stroke-width="40" stroke-linecap="round"/></g></g>
+</svg>
