@@ -41,6 +41,7 @@
   --yb-largura: 1240px;                  /* coluna de conteúdo */
   --yb-margem: clamp(20px, 6vw, 96px);   /* respiro lateral das seções */
   --yb-secao: 112px;                     /* respiro vertical das seções */
+  --yb-borda-raio: 16px;               /* border-radius */
 }
 
 @media (max-width: 900px) {

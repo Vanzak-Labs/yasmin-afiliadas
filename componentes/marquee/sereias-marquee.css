@@ -76,6 +76,7 @@
   aspect-ratio: 4 / 5;
   object-fit: cover;
   background: #EFEEEE;
+  border-radius: var(--yb-borda-raio);
 }
 
 .yb-marquee__handle { font-size: var(--yb-fs-legenda); color: var(--yb-tinta); }

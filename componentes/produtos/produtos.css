@@ -48,7 +48,7 @@
   aspect-ratio: 3 / 4;
   overflow: hidden;
   background: #F6F5F3;
-  border-radius: 0;
+  border-radius: var(--yb-borda-raio);
 }
 .yb-products__media--white { background: var(--yb-branco); }
 
