@@ -1,0 +1,83 @@
+<!-- 6. Como você ganha · depende de base.css + ganhos.css
+     Simulador só com CSS: cada valor é um <input type="radio">; o :checked mostra a venda e a comissão
+     correspondentes. Os rádios precisam continuar ANTES de .yb-sim__sale, .yb-sim__options e .yb-sim__result
+     (mesmo pai), porque o CSS usa o seletor "~".
+     Valores calculados com 10% de comissão: confirmar antes de publicar e, se mudar, refazer as contas.
+     [...] = periodicidade, forma e valor mínimo de pagamento, ainda em aberto. -->
+<section class="yb-sec yb-earn">
+  <div class="yb-wrap yb-earn__inner">
+    <h2 class="yb-h2">Como você <em class="yb-it">ganha</em></h2>
+
+    <div class="yb-earn__grid">
+      <div class="yb-earn__card yb-earn__card--rate">
+        <span class="yb-eyebrow">Comissão</span>
+        <div>
+          <p class="yb-it yb-earn__rate">10%</p>
+          <p class="yb-earn__rate-label">de cada venda feita com o seu cupom</p>
+        </div>
+        <p class="yb-body yb-earn__note">Vale para o catálogo da loja: perfumaria, body splashes, Brazilian Bronze e kits.</p>
+      </div>
+
+      <div class="yb-earn__card yb-earn__card--sim">
+        <div class="yb-sim__top">
+          <span class="yb-eyebrow">Simule</span>
+          <span class="yb-sim__hint">Escolha um valor</span>
+        </div>
+
+        <fieldset class="yb-sim">
+          <legend class="yb-sim__legend">Se as suas indicações venderem no mês</legend>
+
+          <input class="yb-sim__radio" type="radio" name="yb-sim" id="yb-sim-500">
+          <input class="yb-sim__radio" type="radio" name="yb-sim" id="yb-sim-1000">
+          <input class="yb-sim__radio" type="radio" name="yb-sim" id="yb-sim-2000" checked>
+          <input class="yb-sim__radio" type="radio" name="yb-sim" id="yb-sim-5000">
+          <input class="yb-sim__radio" type="radio" name="yb-sim" id="yb-sim-10000">
+
+          <p class="yb-sim__sale" aria-hidden="true">
+            <span class="yb-sim__v yb-sim__v--500">R$ 500,00</span>
+            <span class="yb-sim__v yb-sim__v--1000">R$ 1.000,00</span>
+            <span class="yb-sim__v yb-sim__v--2000">R$ 2.000,00</span>
+            <span class="yb-sim__v yb-sim__v--5000">R$ 5.000,00</span>
+            <span class="yb-sim__v yb-sim__v--10000">R$ 10.000,00</span>
+          </p>
+
+          <div class="yb-sim__options">
+            <label class="yb-sim__opt yb-sim__opt--500" for="yb-sim-500">R$ 500</label>
+            <label class="yb-sim__opt yb-sim__opt--1000" for="yb-sim-1000">R$ 1.000</label>
+            <label class="yb-sim__opt yb-sim__opt--2000" for="yb-sim-2000">R$ 2.000</label>
+            <label class="yb-sim__opt yb-sim__opt--5000" for="yb-sim-5000">R$ 5.000</label>
+            <label class="yb-sim__opt yb-sim__opt--10000" for="yb-sim-10000">R$ 10.000</label>
+          </div>
+
+          <div class="yb-sim__result">
+            <span class="yb-sim__result-label">você recebe</span>
+            <span class="yb-it yb-sim__gain">
+              <span class="yb-sim__v yb-sim__v--500">R$ 50,00</span>
+              <span class="yb-sim__v yb-sim__v--1000">R$ 100,00</span>
+              <span class="yb-sim__v yb-sim__v--2000">R$ 200,00</span>
+              <span class="yb-sim__v yb-sim__v--5000">R$ 500,00</span>
+              <span class="yb-sim__v yb-sim__v--10000">R$ 1.000,00</span>
+            </span>
+          </div>
+        </fieldset>
+
+        <p class="yb-sim__disclaimer">Simulação com 10% de comissão sobre o valor dos pedidos. Não é uma promessa de ganhos: o resultado depende das suas vendas.</p>
+      </div>
+    </div>
+
+    <ul class="yb-earn__chips">
+      <li class="yb-earn__chip">
+        <span class="yb-eyebrow">Pagamento</span>
+        <p class="yb-earn__chip-text">[Periodicidade e dia do pagamento]</p>
+      </li>
+      <li class="yb-earn__chip">
+        <span class="yb-eyebrow">Como recebe</span>
+        <p class="yb-earn__chip-text">[Forma de pagamento]</p>
+      </li>
+      <li class="yb-earn__chip">
+        <span class="yb-eyebrow">Valor mínimo</span>
+        <p class="yb-earn__chip-text">[Valor mínimo para saque]</p>
+      </li>
+    </ul>
+  </div>
+</section>

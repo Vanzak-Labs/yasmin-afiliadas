@@ -1,0 +1,28 @@
+/* 10b. Rodapé · depende de base.css */
+
+.yb-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 28px clamp(20px, 6vw, 96px) 36px;
+  background: #F3F3F3;
+  font-size: 14px;
+  color: #4A4843;
+}
+
+.yb-footer__brand { color: #201F1A; }
+
+.yb-footer__sub {
+  font-size: 17px;
+  letter-spacing: 0;
+}
+
+.yb-footer__nav {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.yb-footer__status { border-color: #DCDADB; }

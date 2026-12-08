@@ -1,0 +1,107 @@
+/* 5. Como funciona · depende de base.css */
+
+.yb-steps {
+  background: #FFFFFF;
+  padding: 112px clamp(20px, 6vw, 96px) 120px;
+}
+
+.yb-steps__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.yb-steps__body { position: relative; }
+
+/* Rastro: arcos de meia-elipse alternados (pra cima / pra baixo) formam uma onda.
+   Cada arco ocupa metade da altura; os de cima encostam no topo, os de baixo no fundo,
+   e as pontas se encontram na linha do meio. */
+.yb-trail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 96px;
+  display: flex;
+  pointer-events: none;
+  -webkit-clip-path: inset(0 100% 0 0);
+          clip-path: inset(0 100% 0 0);
+  animation: yb-trail-draw 2.4s cubic-bezier(.4, 0, .2, 1) .3s forwards;
+}
+
+.yb-trail__arc {
+  flex: 1 1 0;
+  height: 48px;
+  border: 1px solid #201F1A;
+}
+
+.yb-trail__arc--up {
+  align-self: flex-start;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+
+.yb-trail__arc--down {
+  align-self: flex-end;
+  border-top: 0;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+/* O traço "se desenha" da esquerda para a direita */
+@keyframes yb-trail-draw {
+  from {
+    -webkit-clip-path: inset(0 100% 0 0);
+            clip-path: inset(0 100% 0 0);
+  }
+  to {
+    -webkit-clip-path: inset(0 0 0 0);
+            clip-path: inset(0 0 0 0);
+  }
+}
+
+.yb-steps__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.yb-steps__item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 120px;
+}
+
+.yb-steps__title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.yb-steps__text {
+  margin: 0;
+  max-width: 26em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yb-trail {
+    animation: none;
+    -webkit-clip-path: none;
+            clip-path: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .yb-steps { padding-top: 80px; padding-bottom: 80px; }
+  .yb-steps__inner { gap: 40px; }
+  .yb-trail { display: none; }
+  .yb-steps__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .yb-steps__item { padding-top: 0; }
+}

@@ -1,0 +1,48 @@
+/* 1. Cabeçalho · depende de base.css */
+
+.yb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 20px clamp(20px, 4vw, 56px);
+  border-bottom: 1px solid #E5E3E4;
+  background: #FFFFFF;
+}
+
+.yb-header__left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.yb-header__logo {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  text-decoration: none;
+}
+.yb-header__logo:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+
+.yb-header__brand { font-size: 17px; }
+.yb-header__sub { font-size: 21px; }
+
+.yb-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.yb-header__login {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+@media (max-width: 900px) {
+  .yb-header__cta { display: none; }
+}
