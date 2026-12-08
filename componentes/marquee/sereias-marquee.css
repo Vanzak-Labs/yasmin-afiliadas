@@ -13,9 +13,9 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 24px;
-  max-width: 1240px;
+  /* mesma coluna de 1240px das outras seções (o marquee abaixo vai de ponta a ponta) */
+  width: min(1240px, calc(100% - 2 * clamp(20px, 6vw, 96px)));
   margin: 0 auto 40px;
-  padding: 0 clamp(20px, 6vw, 96px);
 }
 
 .yb-crew__title {
