@@ -1,0 +1,97 @@
+/* Seção "Sereias que já indicam" · marquee só com CSS
+   Seletores planos (sem &) e prefixo yb- para não colidir com o tema do BixGrow. */
+
+.yb-crew {
+  background: #F6F6F6;
+  padding: clamp(64px, 8vw, 112px) 0;
+  overflow: hidden;
+}
+
+.yb-crew__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  max-width: 1240px;
+  margin: 0 auto 40px;
+  padding: 0 clamp(20px, 6vw, 96px);
+}
+
+.yb-crew__title {
+  margin: 0;
+  font-weight: 200;
+  font-size: clamp(36px, 3.6vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -.015em;
+  color: #201F1A;
+}
+
+.yb-crew__title em {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.yb-crew__count { margin: 0; font-size: 16px; color: #6B6964; }
+
+/* Faixa: esmaece nas bordas */
+.yb-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+.yb-marquee + .yb-marquee { margin-top: 12px; }
+
+/* Trilho: duas cópias iguais lado a lado; anda metade (uma cópia) e recomeça */
+.yb-marquee__track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: yb-marquee-esquerda 48s linear infinite;
+}
+.yb-marquee__track--direita {
+  animation-name: yb-marquee-direita;
+  animation-duration: 56s;
+}
+.yb-marquee:hover .yb-marquee__track { animation-play-state: paused; }
+
+/* max(…,15vw) garante que cada cópia (7 itens) seja sempre mais larga que a tela */
+.yb-marquee__item {
+  flex: 0 0 auto;
+  width: max(150px, 15vw);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.yb-marquee__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #EFEEEE;
+}
+
+.yb-marquee__handle { font-size: 14px; color: #201F1A; }
+
+/* -6px = metade do gap, para a emenda não pular */
+@keyframes yb-marquee-esquerda {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-50% - 6px)); }
+}
+@keyframes yb-marquee-direita {
+  from { transform: translateX(calc(-50% - 6px)); }
+  to   { transform: translateX(0); }
+}
+
+/* Quem desativa animações: faixa parada, com rolagem manual */
+@media (prefers-reduced-motion: reduce) {
+  .yb-marquee__track { animation: none; }
+  .yb-marquee { overflow-x: auto; }
+}

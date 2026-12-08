@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Afiliadas Yasmin Beauty · versão 7</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200;300;400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#201F1A}a:hover{color:#000000}
+.y7-it{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.y7-eyebrow{font-size:13px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:#6B6964}
+.y7-h2{margin:0;font-weight:200;font-size:clamp(36px,3.6vw,52px);line-height:1.05;letter-spacing:-.015em}
+.y7-body{color:#4A4843}
+.y7-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 34px;border:1px solid #201F1A;border-radius:40px;font-size:14px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background-color .25s ease,color .25s ease}
+.y7-btn-dark{background:#201F1A;color:#FFFFFF}
+.y7-btn-dark:hover{background:#FFFFFF;color:#201F1A}
+.y7-btn-light{background:#FFFFFF;color:#201F1A;border-color:#FFFFFF}
+.y7-btn-light:hover{background:transparent;color:#FFFFFF}
+.y7-btn:focus-visible,.y7-link:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.y7-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.y7-status{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid #E5E3E4;border-radius:40px;font-size:13px;font-weight:400}
+.y7-dot{width:7px;height:7px;border-radius:50%;background:#201F1A}
+.y7-hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:center}
+.y7-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #E5E3E4}
+.y7-founder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:center}
+.y7-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;position:relative}
+.y7-earn{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px}
+.y7-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.y7-panel{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:80px;align-items:center}
+.y7-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.y7-crew{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.y7-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
+.y7-track{display:flex;gap:12px;width:max-content;list-style:none;margin:0;padding:0;animation:y7-esq 48s linear infinite}
+.y7-track-dir{animation-name:y7-dir;animation-duration:56s}
+.y7-marquee:hover .y7-track{animation-play-state:paused}
+.y7-tile{flex:0 0 auto;width:max(150px,15vw);display:flex;flex-direction:column;gap:10px}
+.y7-tile-img{aspect-ratio:4/5;background:#EFEEEE;display:flex;align-items:center;justify-content:center;font-size:13px;color:#6B6964;text-align:center;padding:8px;overflow:hidden}
+.y7-tile-img img{display:block;width:100%;height:100%;object-fit:cover}
+@keyframes y7-esq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 6px))}}
+@keyframes y7-dir{from{transform:translateX(calc(-50% - 6px))}to{transform:translateX(0)}}
+.y7-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:72px;row-gap:0}
+.y7-trail{position:absolute;left:0;right:0;top:0;width:100%;height:96px;overflow:visible}
+.y7-trail path{stroke-dasharray:1600;stroke-dashoffset:1600;animation:y7-draw 2.4s cubic-bezier(.4,0,.2,1) .3s forwards}
+@keyframes y7-draw{to{stroke-dashoffset:0}}
+.y7-range{width:100%;accent-color:#201F1A;height:28px;cursor:pointer}
+.y7-range:focus-visible{outline:1px solid #201F1A;outline-offset:6px}
+@media (prefers-reduced-motion:reduce){
+.y7-trail path{animation:none;stroke-dashoffset:0}
+.y7-btn{transition:none}
+.y7-track{animation:none}
+.y7-marquee{overflow-x:auto}
+}
+@media (max-width:900px){
+.y7-hero,.y7-founder,.y7-steps,.y7-earn,.y7-chips,.y7-panel,.y7-cards,.y7-faq{grid-template-columns:minmax(0,1fr);gap:32px}
+.y7-facts{grid-template-columns:minmax(0,1fr)}
+.y7-crew{grid-template-columns:repeat(3,minmax(0,1fr))}
+.y7-trail{display:none}
+.y7-nav-cta{display:none}
+.y7-hero-img{max-width:360px;justify-self:center}
+}
+</style>
+</helmet>
+<div style="font-family: 'Albert Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; font-weight: 300; line-height: 1.6; color: #201F1A; background: #FFFFFF">
+
+<!-- Cabeçalho com status do programa -->
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 20px clamp(20px, 4vw, 56px); border-bottom: 1px solid #E5E3E4">
+<div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+<a href="https://www.yasminbeauty.com.br" class="y7-link" style="display: flex; align-items: baseline; gap: 12px; text-decoration: none">
+<span style="font-size: 17px; letter-spacing: .08em"><span style="font-weight: 500">YASMIN</span><span style="font-weight: 300">BEAUTY</span></span>
+<span class="y7-it" style="font-size: 21px">afiliadas</span>
+</a>
+<span class="y7-status"><span class="y7-dot" aria-hidden="true"></span>Inscrições abertas</span>
+</div>
+<nav style="display: flex; align-items: center; gap: 28px">
+<a href="#" class="y7-link" style="font-size: 15px; font-weight: 400">Entrar</a>
+<a href="V6-Inscricao.dc.html" class="y7-btn y7-btn-dark y7-nav-cta" style="min-height: 44px; padding: 0 24px; font-size: 13px">Quero ser afiliada</a>
+</nav>
+</header>
+
+<!-- Hero: a Yasmin e o convite -->
+<section style="padding: 56px clamp(20px, 6vw, 96px) 0">
+<div class="y7-hero" style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-direction: column; gap: 28px; padding: 24px 0 64px">
+<span class="y7-eyebrow">Programa de afiliadas Yasmin Beauty</span>
+<h1 style="margin: 0; font-weight: 200; font-size: clamp(46px, 5.4vw, 82px); line-height: 1.02; letter-spacing: -.02em">Espalhe o perfume, <span class="y7-it" style="font-size: 1.08em; line-height: .9">colha a comissão.</span></h1>
+<p class="y7-body" style="margin: 0; max-width: 30em">Indique os perfumes, body splashes e kits criados pela Yasmin Brunet com um cupom só seu e ganhe {{comissao}} de cada pedido.</p>
+<div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; padding-top: 4px">
+<a href="V6-Inscricao.dc.html" class="y7-btn y7-btn-dark">Quero ser afiliada</a>
+<a href="#" class="y7-link" style="font-size: 16px; font-weight: 400">Já sou afiliada, entrar</a>
+</div>
+</div>
+<img class="y7-hero-img" src="/_blob/447f4370645d1be3e821ce0b5d7456fd" alt="Yasmin Brunet à noite, segurando o Afrodite Sexy Crush, numa moldura em arco com raios finos" style="display: block; width: 100%; max-width: 480px; justify-self: end">
+</div>
+<ul class="y7-facts" style="list-style: none; max-width: 1240px; margin: 0 auto; padding: 0">
+<li style="padding: 26px 24px 30px 0"><strong style="display: block; font-weight: 400; font-size: 19px">Inscrição gratuita</strong><span class="y7-body" style="font-size: 16px">Sem taxa para entrar nem para continuar.</span></li>
+<li style="padding: 26px 24px 30px 0"><strong style="display: block; font-weight: 400; font-size: 19px">Leva poucos minutos</strong><span class="y7-body" style="font-size: 16px">Formulário online em três etapas.</span></li>
+<li style="padding: 26px 24px 30px 0"><strong style="display: block; font-weight: 400; font-size: 19px">Cada perfil é analisado</strong><span class="y7-body" style="font-size: 16px">O time responde por e-mail em até [X] dias úteis.</span></li>
+</ul>
+</section>
+
+<!-- Da Yasmin, para você -->
+
+
+<!-- Como funciona -->
+<section style="padding: 112px clamp(20px, 6vw, 96px); background-color: #F6F6F6">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap">
+<h2 class="y7-h2">Sereias que <span class="y7-it">já indicam</span></h2>
+<p style="margin: 0; font-size: 16px; color: #6B6964">[nº de afiliadas ativas]</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; margin: 40px calc(-1 * clamp(20px, 6vw, 96px)) 0">
+<div class="y7-marquee">
+<ul class="y7-track">
+<li class="y7-tile"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile" aria-hidden="true"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile" aria-hidden="true"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile" aria-hidden="true"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile" aria-hidden="true"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile" aria-hidden="true"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile" aria-hidden="true"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile" aria-hidden="true"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+</ul>
+</div>
+<div class="y7-marquee">
+<ul class="y7-track y7-track-dir">
+<li class="y7-tile"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile" aria-hidden="true"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile" aria-hidden="true"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile" aria-hidden="true"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile" aria-hidden="true"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile" aria-hidden="true"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile" aria-hidden="true"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+<li class="y7-tile" aria-hidden="true"><div class="y7-tile-img">[foto da afiliada]</div><span style="font-size: 14px">@afiliada</span></li>
+</ul>
+</div>
+</div>
+</section><section style="padding: 112px clamp(20px, 6vw, 96px) 120px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 72px">
+<h2 class="y7-h2">Como <span class="y7-it">funciona</span></h2>
+<div style="position: relative">
+<svg class="y7-trail" viewBox="0 0 1240 96" preserveAspectRatio="none" aria-hidden="true"><path d="M8 52 C 140 8, 250 92, 400 48 S 640 10, 800 50 S 1060 94, 1232 40" fill="none" stroke="#201F1A" stroke-width="1" vector-effect="non-scaling-stroke"></path></svg>
+<ol class="y7-steps" style="list-style: none; margin: 0; padding: 0">
+<li style="display: flex; flex-direction: column; gap: 14px; padding-top: 120px"><span class="y7-eyebrow">Passo 1</span><h3 style="margin: 0; font-size: 26px; font-weight: 300; line-height: 1.2">Inscreva-se</h3><p class="y7-body" style="margin: 0; max-width: 26em">Conte quem é você e onde está o seu público. O time conhece o seu perfil e responde por e-mail.</p></li>
+<li style="display: flex; flex-direction: column; gap: 14px; padding-top: 120px"><span class="y7-eyebrow">Passo 2</span><h3 style="margin: 0; font-size: 26px; font-weight: 300; line-height: 1.2">Receba o seu cupom</h3><p class="y7-body" style="margin: 0; max-width: 26em">Aprovada, você ganha um link e um cupom com o seu nome para compartilhar no Instagram, no TikTok e nos seus grupos.</p></li>
+<li style="display: flex; flex-direction: column; gap: 14px; padding-top: 120px"><span class="y7-eyebrow">Passo 3</span><h3 style="margin: 0; font-size: 26px; font-weight: 300; line-height: 1.2">Ganhe a cada pedido</h3><p class="y7-body" style="margin: 0; max-width: 26em">Cada pedido feito com o seu cupom rende {{comissao}} para você, e tudo aparece no seu painel.</p></li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- Como você ganha: comissão + simulador -->
+<section style="background: #F6F6F6; padding: 112px clamp(20px, 6vw, 96px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<h2 class="y7-h2">Como você <span class="y7-it">ganha</span></h2>
+<div class="y7-earn">
+<div style="background: #FFFFFF; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 320px">
+<span class="y7-eyebrow">Comissão</span>
+<div><p class="y7-it" style="margin: 0; font-size: clamp(88px, 10vw, 148px); line-height: .9">{{comissao}}</p><p style="margin: 8px 0 0; font-size: 20px; font-weight: 400">de cada venda feita com o seu cupom</p></div>
+<p class="y7-body" style="margin: 0; font-size: 15px">Vale para o catálogo da loja: perfumaria, body splashes, Brazilian Bronze e kits.</p>
+</div>
+<div style="background: #FFFFFF; padding: 40px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap">
+<span class="y7-eyebrow">Simule</span>
+<span style="font-size: 14px; color: #6B6964">Arraste para mudar o valor</span>
+</div>
+<label for="y7-vendas" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 16px; font-weight: 400">Se as suas indicações venderem no mês</span>
+<span style="font-size: clamp(32px, 3.4vw, 44px); font-weight: 200; letter-spacing: -.01em">{{vendasFmt}}</span>
+</label>
+<input id="y7-vendas" class="y7-range" type="range" min="500" max="20000" step="500" value="{{vendas}}" onChange="{{onVendas}}" aria-valuetext="{{vendasFmt}}">
+<div style="border-top: 1px solid #E5E3E4; padding-top: 24px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap">
+<span style="font-size: 16px; font-weight: 400">você recebe</span>
+<span class="y7-it" style="font-size: clamp(48px, 5vw, 68px); line-height: 1">{{ganhoFmt}}</span>
+</div>
+<p style="margin: 0; font-size: 14px; color: #6B6964">Simulação com {{comissao}} de comissão sobre o valor dos pedidos. Não é uma promessa de ganhos: o resultado depende das suas vendas.</p>
+</div>
+</div>
+<ul class="y7-chips" style="list-style: none; margin: 0; padding: 0">
+<li style="border-top: 1px solid #DCDADB; padding: 22px 0 0"><span class="y7-eyebrow">Pagamento</span><p style="margin: 6px 0 0; font-size: 19px; font-weight: 400">[Periodicidade e dia do pagamento]</p></li>
+<li style="border-top: 1px solid #DCDADB; padding: 22px 0 0"><span class="y7-eyebrow">Como recebe</span><p style="margin: 6px 0 0; font-size: 19px; font-weight: 400">[Forma de pagamento]</p></li>
+<li style="border-top: 1px solid #DCDADB; padding: 22px 0 0"><span class="y7-eyebrow">Valor mínimo</span><p style="margin: 6px 0 0; font-size: 19px; font-weight: 400">[Valor mínimo para saque]</p></li>
+</ul>
+</div>
+</section>
+
+<!-- Seu painel -->
+<section style="padding: 112px clamp(20px, 6vw, 96px)">
+<div class="y7-panel" style="max-width: 1240px; margin: 0 auto">
+<div aria-hidden="true" style="border: 1px solid #E5E3E4; background: #FFFFFF; padding: 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px"><span style="font-size: 15px; font-weight: 400">Olá, Sereia</span><span style="font-size: 13px; color: #6B6964">Exemplo ilustrativo</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="background: #F6F6F6; padding: 20px"><span class="y7-eyebrow" style="font-size: 12px">Vendas do mês</span><p style="margin: 6px 0 0; font-size: 30px; font-weight: 200">R$ 2.000,00</p></div>
+<div style="background: #F6F6F6; padding: 20px"><span class="y7-eyebrow" style="font-size: 12px">Comissão</span><p style="margin: 6px 0 0; font-size: 30px; font-weight: 200">R$ 200,00</p></div>
+</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #E5E3E4; font-size: 15px"><span>Pedido com o cupom SEREIA-ANA</span><span>R$ 150,00</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #E5E3E4; font-size: 15px"><span>Pedido com o cupom SEREIA-ANA</span><span>R$ 240,00</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #E5E3E4; border-bottom: 1px solid #E5E3E4; font-size: 15px"><span>Próximo pagamento</span><span>[data]</span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<h2 class="y7-h2">Cada venda aparece <span class="y7-it">no seu painel</span></h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid #E5E3E4">
+<li style="padding: 20px 0; border-bottom: 1px solid #E5E3E4"><strong style="display: block; font-weight: 400; font-size: 19px">Vendas com o seu cupom</strong><span class="y7-body" style="font-size: 16px">Veja cada pedido feito com o seu link ou cupom.</span></li>
+<li style="padding: 20px 0; border-bottom: 1px solid #E5E3E4"><strong style="display: block; font-weight: 400; font-size: 19px">Comissão a receber</strong><span class="y7-body" style="font-size: 16px">Acompanhe o valor acumulado e quando ele será pago.</span></li>
+<li style="padding: 20px 0; border-bottom: 1px solid #E5E3E4"><strong style="display: block; font-weight: 400; font-size: 19px">Materiais de campanha</strong><span class="y7-body" style="font-size: 16px">Fotos e textos prontos a cada lançamento e promoção.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- O que você indica -->
+<section style="background: #F6F6F6; padding: 112px clamp(20px, 6vw, 96px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<h2 class="y7-h2">O que você <span class="y7-it">indica</span></h2>
+<p class="y7-body" style="margin: 0; max-width: 26em">Os favoritos da Yasmin Brunet, com o seu cupom.</p>
+</div>
+<ul class="y7-cards" style="list-style: none; margin: 0; padding: 0">
+<li style="display: flex; flex-direction: column; gap: 18px"><div style="aspect-ratio: 3 / 4; overflow: hidden; background: #F6F5F3"><img src="/_blob/80a54f300159f78ae80bf7e0f8176557" alt="Fragrância Afrodite 100 ml e Mini Afrodite" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><div><h3 class="y7-it" style="margin: 0; font-size: 32px; line-height: 1">Afrodite</h3><p style="margin: 4px 0 0; font-size: 15px; color: #6B6964">o magnetismo que nasce da água</p></div></li>
+<li style="display: flex; flex-direction: column; gap: 18px"><div style="aspect-ratio: 3 / 4; overflow: hidden; background: #FFFFFF"><img src="/_blob/beabb9e1cbea711e791a321214ae9fd6" alt="Frasco do Afrodite Mystic Garden" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><div><h3 class="y7-it" style="margin: 0; font-size: 32px; line-height: 1">Afrodite Mystic Garden</h3><p style="margin: 4px 0 0; font-size: 15px; color: #6B6964">um flerte ao sol</p></div></li>
+<li style="display: flex; flex-direction: column; gap: 18px"><div style="aspect-ratio: 3 / 4; overflow: hidden; background: #F6F5F3"><img src="/_blob/c5e67831f40f98a67c86683dd3a28491" alt="Body splashes Goxxtosa e Milk Dream" style="display: block; width: 100%; height: 100%; object-fit: cover"></div><div><h3 class="y7-it" style="margin: 0; font-size: 32px; line-height: 1">Body Splashes</h3><p style="margin: 4px 0 0; font-size: 15px; color: #6B6964">sobremesas líquidas para a pele</p></div></li>
+</ul>
+</div>
+</section>
+
+<!-- Quem já indica -->
+
+
+<!-- Perguntas rápidas -->
+<section style="background: #F6F6F6; padding: 112px clamp(20px, 6vw, 96px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<h2 class="y7-h2">Perguntas <span class="y7-it">rápidas</span></h2>
+<dl class="y7-faq" style="margin: 0">
+<div style="border-top: 1px solid #DCDADB; padding: 24px 0 28px"><dt style="font-size: 19px; font-weight: 400">Custa alguma coisa?</dt><dd class="y7-body" style="margin: 6px 0 0; background-color: #FFFEFE">Não. A inscrição e a participação são gratuitas.</dd></div>
+<div style="border-top: 1px solid #DCDADB; padding: 24px 0 28px"><dt style="font-size: 19px; font-weight: 400">Quanto tempo leva a inscrição?</dt><dd class="y7-body" style="margin: 6px 0 0; background-color: #FFFEFE">Poucos minutos: são três etapas curtas.</dd></div>
+<div style="border-top: 1px solid #DCDADB; padding: 24px 0 28px"><dt style="font-size: 19px; font-weight: 400">Quando sai a resposta?</dt><dd class="y7-body" style="margin: 6px 0 0; background-color: #FFFEFE">Em até [X] dias úteis, no e-mail que você informar.</dd></div>
+<div style="border-top: 1px solid #DCDADB; padding: 24px 0 28px"><dt style="font-size: 19px; font-weight: 400">Quando recebo a comissão?</dt><dd class="y7-body" style="margin: 6px 0 0; background-color: #FFFEFE">[Periodicidade e forma de pagamento]</dd></div>
+<div style="border-top: 1px solid #DCDADB; border-bottom: 1px solid #DCDADB; padding: 24px 0 28px"><dt style="font-size: 19px; font-weight: 400">Preciso ter CNPJ?</dt><dd class="y7-body" style="margin: 6px 0 0; background-color: #FFFEFE">[Regra para CPF e CNPJ]</dd></div>
+<div style="border-top: 1px solid #DCDADB; border-bottom: 1px solid #DCDADB; padding: 24px 0 28px"><dt style="font-size: 19px; font-weight: 400">Quem pode participar?</dt><dd class="y7-body" style="margin: 6px 0 0; background-color: #FFFEFE">[Idade mínima e critérios de aprovação]</dd></div>
+</dl>
+</div>
+</section>
+
+<!-- Chamada final -->
+<section style="background: linear-gradient(180deg, #000000 0%, #000000 72%, #868080 86%, #F3F3F3 100%); color: #FFFFFF; padding: 128px clamp(20px, 6vw, 96px) 200px; text-align: center">
+<div style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px">
+<h2 style="margin: 0; font-weight: 200; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.04; letter-spacing: -.02em">Vem ser <span class="y7-it">afiliada Yasmin Beauty.</span></h2>
+<p style="margin: 0; color: #CFCDCB">A inscrição é gratuita e leva poucos minutos.</p>
+<a href="V6-Inscricao.dc.html" class="y7-btn y7-btn-light">Quero ser afiliada</a>
+<p style="margin: 0; font-size: 15px; color: #CFCDCB">Dúvidas? <a href="mailto:suporte@yasminbeauty.com.br" class="y7-link" style="color: #FFFFFF">suporte@yasminbeauty.com.br</a></p>
+</div>
+</section>
+
+<footer style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 28px clamp(20px, 6vw, 96px) 36px; background: #F3F3F3; font-size: 14px; color: #4A4843">
+<span style="letter-spacing: .08em; color: #201F1A"><span style="font-weight: 500">YASMIN</span><span style="font-weight: 300">BEAUTY</span> <span class="y7-it" style="font-size: 17px; letter-spacing: 0">afiliadas</span></span>
+<nav style="display: flex; gap: 28px; flex-wrap: wrap"><a href="#" class="y7-link">Termos do programa</a><a href="#" class="y7-link">Política de privacidade</a><a href="https://www.instagram.com/yasminbeauty/" class="y7-link">Instagram</a></nav>
+<span class="y7-status" style="border-color: #DCDADB"><span class="y7-dot" aria-hidden="true"></span>Inscrições abertas</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"comissao":{"editor":"text","default":"10%"},"$preview":{"width":1440,"height":6200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const comissao = this.props.comissao ?? '10%';
+    const pct = (parseFloat(String(comissao).replace(',', '.')) || 10) / 100;
+    const vendas = (this.state && this.state.vendas) || 2000;
+    const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    return {
+      comissao,
+      vendas,
+      vendasFmt: brl(vendas),
+      ganhoFmt: brl(vendas * pct),
+      onVendas: (e) => this.setState({ vendas: Number(e.target.value) })
+    };
+  }
+}
+</script>
+</body>
+</html>
