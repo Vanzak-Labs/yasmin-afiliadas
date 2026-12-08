@@ -7,8 +7,8 @@
   gap: 20px;
   flex-wrap: wrap;
   padding: 20px clamp(20px, 4vw, 56px);
-  border-bottom: 1px solid #E5E3E4;
-  background: #FFFFFF;
+  border-bottom: var(--yb-borda);
+  background: var(--yb-branco);
 }
 
 .yb-header__left {
@@ -39,8 +39,8 @@
 }
 
 .yb-header__login {
-  font-size: 15px;
-  font-weight: 400;
+  font-size: var(--yb-fs-detalhe);
+  font-weight: var(--yb-peso-destaque);
 }
 
 @media (max-width: 900px) {

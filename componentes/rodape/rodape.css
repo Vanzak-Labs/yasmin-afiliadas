@@ -6,13 +6,13 @@
   align-items: center;
   gap: 24px;
   flex-wrap: wrap;
-  padding: 28px clamp(20px, 6vw, 96px) 36px;
-  background: #F3F3F3;
-  font-size: 14px;
-  color: #4A4843;
+  padding: 28px var(--yb-margem) 36px;
+  background: var(--yb-rodape);
+  font-size: var(--yb-fs-legenda);
+  color: var(--yb-texto);
 }
 
-.yb-footer__brand { color: #201F1A; }
+.yb-footer__brand { color: var(--yb-tinta); }
 
 .yb-footer__sub {
   font-size: 17px;
@@ -25,4 +25,4 @@
   flex-wrap: wrap;
 }
 
-.yb-footer__status { border-color: #DCDADB; }
+.yb-footer__status { border-color: var(--yb-linha-nevoa); }

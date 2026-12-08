@@ -1,43 +1,48 @@
 /* 9. Perguntas rápidas · depende de base.css */
 
 .yb-faq {
-  background: #F6F6F6;
-  padding: 112px clamp(20px, 6vw, 96px);
+  --yb-faq-cabeca: 48px;
+  --yb-faq-colunas: repeat(2, minmax(0, 1fr));
+
+  background: var(--yb-nevoa);
+  padding: var(--yb-secao) var(--yb-margem);
 }
 
 .yb-faq__inner {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: var(--yb-faq-cabeca);
 }
 
 .yb-faq__list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: var(--yb-faq-colunas);
   column-gap: 72px;
   row-gap: 0;
   margin: 0;
 }
 
 .yb-faq__item {
-  border-top: 1px solid #DCDADB;
+  border-top: var(--yb-borda-nevoa);
   padding: 24px 0 28px;
 }
 
 /* Fecha a última linha de cada coluna */
-.yb-faq__item:nth-last-child(-n+2) { border-bottom: 1px solid #DCDADB; }
+.yb-faq__item:nth-last-child(-n+2) { border-bottom: var(--yb-borda-nevoa); }
 
 .yb-faq__q {
-  font-size: 19px;
-  font-weight: 400;
+  font-size: var(--yb-fs-item);
+  font-weight: var(--yb-peso-destaque);
 }
 
 .yb-faq__a { margin: 6px 0 0; }
 
 @media (max-width: 900px) {
-  .yb-faq { padding-top: 80px; padding-bottom: 80px; }
-  .yb-faq__inner { gap: 32px; }
-  .yb-faq__list { grid-template-columns: minmax(0, 1fr); }
+  .yb-faq {
+    --yb-faq-cabeca: 32px;
+    --yb-faq-colunas: minmax(0, 1fr);
+  }
+  /* Uma coluna: só o último item fecha com linha */
   .yb-faq__item:nth-last-child(-n+2) { border-bottom: 0; }
-  .yb-faq__item:last-child { border-bottom: 1px solid #DCDADB; }
+  .yb-faq__item:last-child { border-bottom: var(--yb-borda-nevoa); }
 }

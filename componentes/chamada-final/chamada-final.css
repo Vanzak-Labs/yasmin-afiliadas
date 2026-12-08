@@ -1,9 +1,12 @@
 /* 10a. Chamada final · depende de base.css */
 
 .yb-final {
-  background: linear-gradient(180deg, #000000 0%, #000000 72%, #868080 86%, #F3F3F3 100%);
-  color: #FFFFFF;
-  padding: 128px clamp(20px, 6vw, 96px) 200px;
+  --yb-final-topo: 128px;
+  --yb-final-base: 200px;   /* espaço para o degradê chegar à névoa */
+
+  background: var(--yb-degrade-final);
+  color: var(--yb-branco);
+  padding: var(--yb-final-topo) var(--yb-margem) var(--yb-final-base);
   text-align: center;
 }
 
@@ -18,7 +21,7 @@
 
 .yb-final__title {
   margin: 0;
-  font-weight: 200;
+  font-weight: var(--yb-peso-titulo);
   font-size: clamp(40px, 4.6vw, 68px);
   line-height: 1.04;
   letter-spacing: -.02em;
@@ -31,11 +34,14 @@
   color: #CFCDCB;
 }
 
-.yb-final__contact { font-size: 15px; }
+.yb-final__contact { font-size: var(--yb-fs-detalhe); }
 
 .yb-sec .yb-final__mail,
-.yb-sec .yb-final__mail:hover { color: #FFFFFF; }
+.yb-sec .yb-final__mail:hover { color: var(--yb-branco); }
 
 @media (max-width: 900px) {
-  .yb-final { padding-top: 96px; padding-bottom: 160px; }
+  .yb-final {
+    --yb-final-topo: 96px;
+    --yb-final-base: 160px;
+  }
 }

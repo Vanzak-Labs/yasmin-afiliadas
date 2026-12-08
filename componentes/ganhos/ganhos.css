@@ -1,8 +1,15 @@
 /* 6. Como você ganha · depende de base.css */
 
 .yb-earn {
-  background: #F6F6F6;
-  padding: 112px clamp(20px, 6vw, 96px);
+  --yb-ganhos-colunas: minmax(0, 5fr) minmax(0, 7fr);
+  --yb-ganhos-card-respiro: 40px;
+  --yb-ganhos-card-altura: 320px;
+  --yb-ganhos-fichas-colunas: repeat(3, minmax(0, 1fr));
+  --yb-ganhos-fichas-gap: 24px;
+  --yb-ganhos-ficha-base: 0;
+
+  background: var(--yb-nevoa);
+  padding: var(--yb-secao) var(--yb-margem);
 }
 
 .yb-earn__inner {
@@ -13,13 +20,13 @@
 
 .yb-earn__grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: var(--yb-ganhos-colunas);
   gap: 24px;
 }
 
 .yb-earn__card {
-  background: #FFFFFF;
-  padding: 40px;
+  background: var(--yb-branco);
+  padding: var(--yb-ganhos-card-respiro);
   display: flex;
   flex-direction: column;
 }
@@ -27,7 +34,7 @@
 .yb-earn__card--rate {
   justify-content: space-between;
   gap: 32px;
-  min-height: 320px;
+  min-height: var(--yb-ganhos-card-altura);
 }
 
 .yb-earn__card--sim { gap: 28px; }
@@ -41,12 +48,12 @@
 .yb-earn__rate-label {
   margin: 8px 0 0;
   font-size: 20px;
-  font-weight: 400;
+  font-weight: var(--yb-peso-destaque);
 }
 
 .yb-earn__note {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--yb-fs-detalhe);
 }
 
 /* ---------- Simulador (:checked) ---------- */
@@ -60,8 +67,8 @@
 }
 
 .yb-sim__hint {
-  font-size: 14px;
-  color: #6B6964;
+  font-size: var(--yb-fs-legenda);
+  color: var(--yb-legenda);
 }
 
 .yb-sim {
@@ -77,8 +84,8 @@
 .yb-sim__legend {
   padding: 0;
   margin-bottom: 8px;
-  font-size: 16px;
-  font-weight: 400;
+  font-size: var(--yb-fs-apoio);
+  font-weight: var(--yb-peso-destaque);
 }
 
 /* Rádio fora da tela, mas ainda focável pelo teclado (setas trocam o valor) */
@@ -94,7 +101,7 @@
 .yb-sim__sale {
   margin: -8px 0 0;
   font-size: clamp(32px, 3.4vw, 44px);
-  font-weight: 200;
+  font-weight: var(--yb-peso-titulo);
   line-height: 1.2;
   letter-spacing: -.01em;
 }
@@ -111,20 +118,20 @@
   justify-content: center;
   min-height: 40px;
   padding: 0 18px;
-  border: 1px solid #DCDADB;
-  border-radius: 40px;
-  background: #FFFFFF;
-  color: #201F1A;
-  font-size: 14px;
-  font-weight: 400;
+  border: var(--yb-borda-nevoa);
+  border-radius: var(--yb-pilula);
+  background: var(--yb-branco);
+  color: var(--yb-tinta);
+  font-size: var(--yb-fs-legenda);
+  font-weight: var(--yb-peso-destaque);
   letter-spacing: .04em;
   cursor: pointer;
   transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
-.yb-sim__opt:hover { border-color: #201F1A; }
+.yb-sim__opt:hover { border-color: var(--yb-tinta); }
 
 .yb-sim__result {
-  border-top: 1px solid #E5E3E4;
+  border-top: var(--yb-borda);
   padding-top: 24px;
   display: flex;
   justify-content: space-between;
@@ -134,8 +141,8 @@
 }
 
 .yb-sim__result-label {
-  font-size: 16px;
-  font-weight: 400;
+  font-size: var(--yb-fs-apoio);
+  font-weight: var(--yb-peso-destaque);
 }
 
 .yb-sim__gain {
@@ -165,9 +172,9 @@
 #yb-sim-2000:checked ~ .yb-sim__options .yb-sim__opt--2000,
 #yb-sim-5000:checked ~ .yb-sim__options .yb-sim__opt--5000,
 #yb-sim-10000:checked ~ .yb-sim__options .yb-sim__opt--10000 {
-  background: #201F1A;
-  border-color: #201F1A;
-  color: #FFFFFF;
+  background: var(--yb-tinta);
+  border-color: var(--yb-tinta);
+  color: var(--yb-branco);
 }
 
 /* Foco do teclado aparece na pílula correspondente */
@@ -176,36 +183,36 @@
 #yb-sim-2000:focus-visible ~ .yb-sim__options .yb-sim__opt--2000,
 #yb-sim-5000:focus-visible ~ .yb-sim__options .yb-sim__opt--5000,
 #yb-sim-10000:focus-visible ~ .yb-sim__options .yb-sim__opt--10000 {
-  outline: 1px solid #201F1A;
+  outline: 1px solid var(--yb-tinta);
   outline-offset: 4px;
 }
 
 .yb-sim__disclaimer {
   margin: 0;
-  font-size: 14px;
-  color: #6B6964;
+  font-size: var(--yb-fs-legenda);
+  color: var(--yb-legenda);
 }
 
 /* ---------- Fichas ---------- */
 
 .yb-earn__chips {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: var(--yb-ganhos-fichas-colunas);
+  gap: var(--yb-ganhos-fichas-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .yb-earn__chip {
-  border-top: 1px solid #DCDADB;
-  padding: 22px 0 0;
+  border-top: var(--yb-borda-nevoa);
+  padding: 22px 0 var(--yb-ganhos-ficha-base);
 }
 
 .yb-earn__chip-text {
   margin: 6px 0 0;
-  font-size: 19px;
-  font-weight: 400;
+  font-size: var(--yb-fs-item);
+  font-weight: var(--yb-peso-destaque);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -213,13 +220,12 @@
 }
 
 @media (max-width: 900px) {
-  .yb-earn { padding-top: 80px; padding-bottom: 80px; }
-  .yb-earn__grid,
-  .yb-earn__chips {
-    grid-template-columns: minmax(0, 1fr);
+  .yb-earn {
+    --yb-ganhos-colunas: minmax(0, 1fr);
+    --yb-ganhos-card-respiro: 28px 24px;
+    --yb-ganhos-card-altura: 0;
+    --yb-ganhos-fichas-colunas: minmax(0, 1fr);
+    --yb-ganhos-fichas-gap: 0;
+    --yb-ganhos-ficha-base: 22px;
   }
-  .yb-earn__chips { gap: 0; }
-  .yb-earn__chip { padding-bottom: 22px; }
-  .yb-earn__card { padding: 28px 24px; }
-  .yb-earn__card--rate { min-height: 0; }
 }

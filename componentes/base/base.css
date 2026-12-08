@@ -5,53 +5,95 @@
    O @import tem que continuar na primeira linha: depois de outra regra o navegador ignora.
    Fonte: Albert Sans substitui a Brown Pro (kit Adobe ywf8cmp) até confirmar se o kit libera o domínio do BixGrow. */
 
+/* Variáveis gerais (tokens do tema publicado da loja). Ajustar aqui muda a página toda. */
+:root {
+  /* Cores: monocromático, quem colore são as fotos */
+  --yb-branco: #FFFFFF;        /* fundo principal */
+  --yb-nevoa: #F6F6F6;         /* seções alternadas */
+  --yb-rodape: #F3F3F3;        /* rodapé e fim do degradê final */
+  --yb-linha: #E5E3E4;         /* divisória sobre branco */
+  --yb-linha-nevoa: #DCDADB;   /* divisória sobre névoa */
+  --yb-texto: #4A4843;         /* corpo */
+  --yb-legenda: #6B6964;       /* legendas e rótulos (limite AA sobre branco) */
+  --yb-tinta: #201F1A;         /* texto e botão principal */
+  --yb-preto: #000000;
+  --yb-degrade-final: linear-gradient(180deg, var(--yb-preto) 0%, var(--yb-preto) 72%, #868080 86%, var(--yb-rodape) 100%);
+
+  --yb-borda: 1px solid var(--yb-linha);
+  --yb-borda-nevoa: 1px solid var(--yb-linha-nevoa);
+  --yb-pilula: 40px;
+
+  /* Tipografia */
+  --yb-fonte: "Albert Sans", "Helvetica Neue", Arial, sans-serif;
+  --yb-fonte-it: "Instrument Serif", Georgia, serif;
+  --yb-peso-titulo: 200;
+  --yb-peso-corpo: 300;
+  --yb-peso-destaque: 400;
+  --yb-fs-h2: clamp(36px, 3.6vw, 52px);
+  --yb-fs-item: 19px;          /* título de item de lista, pergunta do FAQ */
+  --yb-fs-corpo: 18px;
+  --yb-fs-apoio: 16px;
+  --yb-fs-detalhe: 15px;
+  --yb-fs-legenda: 14px;
+  --yb-fs-rotulo: 13px;        /* eyebrow, selo, botão pequeno */
+
+  /* Layout */
+  --yb-largura: 1240px;                  /* coluna de conteúdo */
+  --yb-margem: clamp(20px, 6vw, 96px);   /* respiro lateral das seções */
+  --yb-secao: 112px;                     /* respiro vertical das seções */
+}
+
+@media (max-width: 900px) {
+  :root { --yb-secao: 80px; }
+}
+
 /* Raiz de cada seção: como cada componente entra sozinho no BixGrow, a tipografia vai em cada um */
 .yb-sec {
-  font-family: "Albert Sans", "Helvetica Neue", Arial, sans-serif;
-  font-size: 18px;
-  font-weight: 300;
+  font-family: var(--yb-fonte);
+  font-size: var(--yb-fs-corpo);
+  font-weight: var(--yb-peso-corpo);
   line-height: 1.6;
-  color: #201F1A;
+  color: var(--yb-tinta);
   -webkit-font-smoothing: antialiased;
 }
 .yb-sec *,
 .yb-sec *::before,
 .yb-sec *::after { box-sizing: border-box; }
 
-.yb-sec a { color: #201F1A; }
-.yb-sec a:hover { color: #000000; }
+.yb-sec a { color: var(--yb-tinta); }
+.yb-sec a:hover { color: var(--yb-preto); }
 
 .yb-wrap {
-  max-width: 1240px;
+  max-width: var(--yb-largura);
   margin: 0 auto;
 }
 
 /* Ênfase: Instrument Serif itálico, sempre no fim do título */
 .yb-it {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--yb-fonte-it);
   font-style: italic;
-  font-weight: 400;
+  font-weight: var(--yb-peso-destaque);
   letter-spacing: 0;
 }
 
 .yb-eyebrow {
-  font-size: 13px;
-  font-weight: 400;
+  font-size: var(--yb-fs-rotulo);
+  font-weight: var(--yb-peso-destaque);
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: #6B6964;
+  color: var(--yb-legenda);
 }
 
 .yb-h2 {
   margin: 0;
-  font-weight: 200;
-  font-size: clamp(36px, 3.6vw, 52px);
+  font-weight: var(--yb-peso-titulo);
+  font-size: var(--yb-fs-h2);
   line-height: 1.05;
   letter-spacing: -.015em;
   text-wrap: balance;
 }
 
-.yb-body { color: #4A4843; }
+.yb-body { color: var(--yb-texto); }
 
 /* Botões: pílula, 1px de borda, caixa-alta */
 .yb-btn {
@@ -60,21 +102,21 @@
   justify-content: center;
   min-height: 52px;
   padding: 0 34px;
-  border: 1px solid #201F1A;
-  border-radius: 40px;
-  font-size: 14px;
-  font-weight: 400;
+  border: 1px solid var(--yb-tinta);
+  border-radius: var(--yb-pilula);
+  font-size: var(--yb-fs-legenda);
+  font-weight: var(--yb-peso-destaque);
   letter-spacing: .12em;
   text-transform: uppercase;
   text-decoration: none;
   text-align: center;
   transition: background-color .25s ease, color .25s ease, border-color .25s ease;
 }
-.yb-sec .yb-btn--dark { background: #201F1A; color: #FFFFFF; }
-.yb-sec .yb-btn--dark:hover { background: #FFFFFF; color: #201F1A; }
-.yb-sec .yb-btn--light { background: #FFFFFF; color: #201F1A; border-color: #FFFFFF; }
-.yb-sec .yb-btn--light:hover { background: transparent; color: #FFFFFF; }
-.yb-btn--sm { min-height: 44px; padding: 0 24px; font-size: 13px; }
+.yb-sec .yb-btn--dark { background: var(--yb-tinta); color: var(--yb-branco); }
+.yb-sec .yb-btn--dark:hover { background: var(--yb-branco); color: var(--yb-tinta); }
+.yb-sec .yb-btn--light { background: var(--yb-branco); color: var(--yb-tinta); border-color: var(--yb-branco); }
+.yb-sec .yb-btn--light:hover { background: transparent; color: var(--yb-branco); }
+.yb-btn--sm { min-height: 44px; padding: 0 24px; font-size: var(--yb-fs-rotulo); }
 
 .yb-link {
   text-decoration: underline;
@@ -94,23 +136,23 @@
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
-  border: 1px solid #E5E3E4;
-  border-radius: 40px;
-  font-size: 13px;
-  font-weight: 400;
+  border: var(--yb-borda);
+  border-radius: var(--yb-pilula);
+  font-size: var(--yb-fs-rotulo);
+  font-weight: var(--yb-peso-destaque);
   line-height: 1.4;
 }
 .yb-status__dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #201F1A;
+  background: var(--yb-tinta);
 }
 
 /* Marca em texto: YASMIN (500) BEAUTY (300) */
 .yb-brand { letter-spacing: .08em; }
 .yb-brand__strong { font-weight: 500; }
-.yb-brand__light { font-weight: 300; }
+.yb-brand__light { font-weight: var(--yb-peso-corpo); }
 
 /* Texto só para leitor de tela */
 .yb-sr {

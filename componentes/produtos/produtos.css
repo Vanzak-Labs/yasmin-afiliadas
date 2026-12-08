@@ -1,14 +1,18 @@
 /* 8. O que você indica · depende de base.css */
 
 .yb-products {
-  background: #F6F6F6;
-  padding: 112px clamp(20px, 6vw, 96px);
+  --yb-produtos-cabeca: 56px;
+  --yb-produtos-colunas: repeat(3, minmax(0, 1fr));
+  --yb-produtos-gap: 24px;
+
+  background: var(--yb-nevoa);
+  padding: var(--yb-secao) var(--yb-margem);
 }
 
 .yb-products__inner {
   display: flex;
   flex-direction: column;
-  gap: 56px;
+  gap: var(--yb-produtos-cabeca);
 }
 
 .yb-products__head {
@@ -26,8 +30,8 @@
 
 .yb-products__list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: var(--yb-produtos-colunas);
+  gap: var(--yb-produtos-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -46,7 +50,7 @@
   background: #F6F5F3;
   border-radius: 0;
 }
-.yb-products__media--white { background: #FFFFFF; }
+.yb-products__media--white { background: var(--yb-branco); }
 
 .yb-products__img {
   display: block;
@@ -63,15 +67,14 @@
 
 .yb-products__desc {
   margin: 4px 0 0;
-  font-size: 15px;
-  color: #6B6964;
+  font-size: var(--yb-fs-detalhe);
+  color: var(--yb-legenda);
 }
 
 @media (max-width: 900px) {
-  .yb-products { padding-top: 80px; padding-bottom: 80px; }
-  .yb-products__inner { gap: 40px; }
-  .yb-products__list {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+  .yb-products {
+    --yb-produtos-cabeca: 40px;
+    --yb-produtos-colunas: minmax(0, 1fr);
+    --yb-produtos-gap: 40px;
   }
 }

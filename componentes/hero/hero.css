@@ -1,14 +1,21 @@
 /* 2. Hero · depende de base.css */
 
 .yb-hero {
-  background: #FFFFFF;
-  padding: 56px clamp(20px, 6vw, 96px) 0;
+  /* Valores que mudam no celular: trocados no @media abaixo */
+  --yb-hero-colunas: minmax(0, 6fr) minmax(0, 5fr);
+  --yb-hero-gap: 48px;
+  --yb-hero-respiro: 64px;
+  --yb-hero-img-max: 480px;
+  --yb-hero-img-lado: end;
+
+  background: var(--yb-branco);
+  padding: 56px var(--yb-margem) 0;
 }
 
 .yb-hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: 48px;
+  grid-template-columns: var(--yb-hero-colunas);
+  gap: var(--yb-hero-gap);
   align-items: center;
 }
 
@@ -17,12 +24,12 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 28px;
-  padding: 24px 0 64px;
+  padding: 24px 0 var(--yb-hero-respiro);
 }
 
 .yb-hero__title {
   margin: 0;
-  font-weight: 200;
+  font-weight: var(--yb-peso-titulo);
   font-size: clamp(46px, 5.4vw, 82px);
   line-height: 1.02;
   letter-spacing: -.02em;
@@ -48,28 +55,26 @@
 }
 
 .yb-hero__login {
-  font-size: 16px;
-  font-weight: 400;
+  font-size: var(--yb-fs-apoio);
+  font-weight: var(--yb-peso-destaque);
 }
 
 /* Foto em arco, fundo transparente, cantos retos */
 .yb-hero__img {
   display: block;
   width: 100%;
-  max-width: 480px;
+  max-width: var(--yb-hero-img-max);
   height: auto;
-  justify-self: end;
+  justify-self: var(--yb-hero-img-lado);
   border-radius: 0;
 }
 
 @media (max-width: 900px) {
-  .yb-hero__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
-  .yb-hero__content { padding-bottom: 0; }
-  .yb-hero__img {
-    max-width: 360px;
-    justify-self: center;
+  .yb-hero {
+    --yb-hero-colunas: minmax(0, 1fr);
+    --yb-hero-gap: 32px;
+    --yb-hero-respiro: 0;
+    --yb-hero-img-max: 360px;
+    --yb-hero-img-lado: center;
   }
 }

@@ -2,7 +2,7 @@
    Seletores planos (sem &) e prefixo yb- para não colidir com o tema do BixGrow. */
 
 .yb-crew {
-  background: #F6F6F6;
+  background: var(--yb-nevoa);
   padding: clamp(64px, 8vw, 112px) 0;
   overflow: hidden;
 }
@@ -14,27 +14,27 @@
   flex-wrap: wrap;
   gap: 24px;
   /* mesma coluna de 1240px das outras seções (o marquee abaixo vai de ponta a ponta) */
-  width: min(1240px, calc(100% - 2 * clamp(20px, 6vw, 96px)));
+  width: min(var(--yb-largura), calc(100% - 2 * var(--yb-margem)));
   margin: 0 auto 40px;
 }
 
 .yb-crew__title {
   margin: 0;
-  font-weight: 200;
-  font-size: clamp(36px, 3.6vw, 52px);
+  font-weight: var(--yb-peso-titulo);
+  font-size: var(--yb-fs-h2);
   line-height: 1.05;
   letter-spacing: -.015em;
-  color: #201F1A;
+  color: var(--yb-tinta);
 }
 
 .yb-crew__title em {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--yb-fonte-it);
   font-style: italic;
-  font-weight: 400;
+  font-weight: var(--yb-peso-destaque);
   letter-spacing: 0;
 }
 
-.yb-crew__count { margin: 0; font-size: 16px; color: #6B6964; }
+.yb-crew__count { margin: 0; font-size: var(--yb-fs-apoio); color: var(--yb-legenda); }
 
 /* Faixa: esmaece nas bordas */
 .yb-marquee {
@@ -78,7 +78,7 @@
   background: #EFEEEE;
 }
 
-.yb-marquee__handle { font-size: 14px; color: #201F1A; }
+.yb-marquee__handle { font-size: var(--yb-fs-legenda); color: var(--yb-tinta); }
 
 /* -6px = metade do gap, para a emenda não pular */
 @keyframes yb-marquee-esquerda {
